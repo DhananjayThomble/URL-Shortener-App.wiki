@@ -19,9 +19,49 @@ To implement this feature, follow these steps:
 - **What to Do:** Implement a domain verification process to ensure that users actually own the custom domain they want to use.
 
 - **Steps:**
-  - Generate unique verification codes for each user.
-  - Instruct users to add these verification codes as TXT records in their DNS settings.
-  - Periodically check for the presence of these codes in DNS records to confirm domain ownership.
+  - ### Generate unique verification codes for each user.
+    * In this step, you need to generate unique verification codes for each user. These codes will be used to verify domain ownership.
+    * You can use a cryptographic library to generate secure and unique codes.
+
+  - ###  Instruct users to add these verification codes as TXT records in their DNS settings.
+     * Once you've generated the verification codes, provide users with their unique code.
+     * Instruct users to add this verification code as a TXT record in their DNS settings for the custom domain they want to use.
+     * Display the code to the user along with clear instructions on where and how to add it to their DNS settings.
+
+    `// Pseudo code`
+
+    `const userVerificationCode = generateVerificationCode();`
+
+    `console.log(``Please add the following TXT record to your DNS settings: ${userVerificationCode}``)`
+
+  - ### Periodically check for the presence of these codes in DNS records to confirm domain ownership.
+    * Implement a periodic check to confirm domain ownership.
+    * Retrieve the user's DNS records and check if the verification code is present in their DNS records.
+    *  If the code is found, domain ownership is confirmed. Otherwise, instruct the user to ensure that the TXT record is correctly added to their DNS settings
+    * Set up a scheduled task or cron job to periodically run the DNS record check function.
+    
+`// Pseudo code `
+
+`function checkDomainOwnership() {`
+  
+`const userDnsRecords = getUserDnsRecords();`
+  
+`if (userDnsRecords.includes(userVerificationCode)) {`
+    
+`console.log('Domain ownership confirmed.');`
+  
+`} else {`
+   
+ `console.log('Domain ownership not confirmed. Please ensure the TXT record is correctly added.');`
+ 
+ `}`
+
+`}`
+
+
+
+
+
 
 ### 3. Routing Logic
 
